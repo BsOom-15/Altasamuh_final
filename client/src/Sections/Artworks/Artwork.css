@@ -1,0 +1,104 @@
+.artwork-container {
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  font-family: "Itim", serif;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 أعمدة أساسية */
+  gap: 25px;
+  margin-top: 250px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.artwork-border {
+  border-radius: 8px;
+  margin-bottom: 25px;
+  cursor: pointer;
+}
+
+.artist-name {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.artwork-img {
+  width: 100%;
+  max-width: 300px; /* حجم ثابت للعرض */
+  height: 400px; /* حجم ثابت للارتفاع */
+  overflow: hidden; /* يخفي أي جزء زائد من الصورة */
+  border-radius: 2px;
+}
+
+.artwork-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* الصورة تملي الحاوية مع قص أي جزء زائد */
+  display: block;
+}
+
+
+.artwork-details {
+  text-align: left;
+  margin-top: 10px;
+}
+
+.artwork-details p {
+  color: #616161;
+  margin-top: 3px;
+}
+
+/* 🎯 Responsive Design */
+
+/* الشاشات الكبيرة (ديسكتوب عريض) */
+@media (min-width: 1400px) {
+  .artwork-container {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* اللابتوب والتابلت الأفقي */
+@media (max-width: 1199px) and (min-width: 992px) {
+  .artwork-container {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 200px;
+  }
+}
+
+/* التابلت */
+@media (max-width: 991px) and (min-width: 768px) {
+  .artwork-container {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 150px;
+  }
+
+  .artwork-img img {
+    max-width: 260px;
+    max-height: 360px;
+  }
+}
+
+/* الموبايل */
+@media (max-width: 767px) {
+  .artwork-container {
+    grid-template-columns: 1fr; /* عمود واحد */
+    margin-top: 100px;
+    gap: 20px;
+    justify-items: center;
+  }
+
+  .artist-name {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .artwork-img img {
+    width: 90%;
+    max-width: 320px;
+    height: auto;
+    max-height: 380px;
+  }
+}
